@@ -1,0 +1,50 @@
+name: CI
+
+# Song ngữ: Kiểm thử tự động / Automated checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Kiểm thử / Test (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cài Python / Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Kiểm tra cú pháp Python / Python syntax check
+        run: python -m py_compile __init__.py
+
+      - name: Kiểm tra plugin.yaml / Validate plugin.yaml
+        run: |
+          python - <<'PY'
+          import sys
+          try:
+              import yaml
+          except ImportError:
+              import subprocess
+              subprocess.check_call([sys.executable, "-m", "pip", "install", "pyyaml", "-q"])
+              import yaml
+          data = yaml.safe_load(open("plugin.yaml", encoding="utf-8"))
+          assert data.get("name"), "plugin.yaml: missing name"
+          assert data.get("version"), "plugin.yaml: missing version"
+          print("plugin.yaml OK:", data["name"], data["version"])
+          PY
+
+      - name: Kiểm tra bản quyền / License file check
+        run: test -f LICENSE && echo "LICENSE OK"

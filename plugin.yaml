@@ -1,6 +1,6 @@
 name: hermes-timestamp
 version: 1.0.0
-description: Prepend live [MM/DD HH:MM] timestamp to user messages in gateway mode
-author: Drie
+description: "Prepend live [MM/DD HH:MM] timestamps to user messages in gateway mode / Gắn dấu thời gian [MM/DD HH:MM] trực tiếp vào tin nhắn người dùng ở chế độ gateway"
+author: "Nguyễn Thanh An <thanhan92f1@gmail.com> (HiTechCloud.VN)"
 provides_hooks:
   - pre_gateway_dispatch
