@@ -1,103 +1,20 @@
-<div align="center">
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="Hermes Timestamp: Puts the date and time in front of every user message in Hermes Agent"></p>
 
-# hermes-timestamp
+# Hermes Timestamp
 
-**Plugin Hermes gắn dấu thời gian trực tiếp vào tin nhắn người dùng**
+**English** · [Tiếng Việt](README.vi.md)
 
-**Hermes plugin that prepends live timestamps to user messages**
+A small [Hermes Agent](https://hermes-agent.nousresearch.com) plugin. When a user message reaches the gateway, it adds `[MM/DD HH:MM]` at the start, so the model and the stored history both know when the message was sent. It has no dependencies and no settings.
 
-[![CI](https://github.com/hitechcloudvn/hermes-timestamp/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hermes-timestamp/actions/workflows/ci.yml)
-[![Release](https://github.com/hitechcloudvn/hermes-timestamp/actions/workflows/release.yml/badge.svg)](https://github.com/hitechcloudvn/hermes-timestamp/actions/workflows/release.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Made in Vietnam](https://img.shields.io/badge/Made%20in-Vietnam-DA251D?style=flat-square)](https://hitechcloud.vn)
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/hermes-timestamp-en.pptx), [PDF](docs/presentation/hermes-timestamp-en.pdf)
 
-**Tiếng Việt** | **English**
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="Small on purpose: Stamps user messages; Searchable history; Commands untouched; Bot messages untouched"></p>
 
-[GitHub](https://github.com/hitechcloudvn/hermes-timestamp) · [GitLab](https://gitlab.com/hitechcloudvn/hermes-timestamp)
+## How it works
 
-</div>
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="Message arrives → Filter → Rewrite → Store"></p>
 
----
-
-## 🇻🇳 Tiếng Việt
-
-### Giới thiệu
-
-`hermes-timestamp` là [plugin cho Hermes Agent](https://hermes-agent.nousresearch.com) tự động gắn dấu thời gian trực tiếp (`[MM/DD HH:MM]`) vào đầu mọi tin nhắn của người dùng ở tầng gateway. Nhờ vậy lịch sử hội thoại luôn lưu lại mốc thời gian, giúp việc tra cứu về sau trở nên chính xác.
-
-### Tính năng
-
-- **Dấu thời gian trực tiếp** — prepend `[MM/DD HH:MM]` vào mọi tin nhắn người dùng ngay tại tầng gateway
-- **Lịch sử tra cứu được** — dấu thời gian được lưu cùng lịch sử phiên, tìm được bằng `session_search` và `lcm_grep`
-- **Không gây xáo trộn** — chỉ chạm vào tin nhắn của người dùng; tin nhắn của bot và lệnh slash đi qua nguyên vẹn
-- **Tuỳ chỉnh được** — đổi định dạng và múi giờ qua `config.yaml`
-
-### Cài đặt
-
-1. Clone plugin vào thư mục plugin của Hermes:
-   ```bash
-   git clone https://github.com/hitechcloudvn/hermes-timestamp.git ~/.hermes/plugins/hermes-timestamp
-   ```
-2. Bật plugin trong `config.yaml`:
-   ```yaml
-   plugins:
-     enabled:
-       - hermes-timestamp
-   ```
-3. Khởi động lại tiến trình gateway của Hermes.
-
-### Cấu hình
-
-Đổi định dạng và múi giờ trong `config.yaml`:
-
-```yaml
-plugins:
-  hermes_timestamp:
-    format: "%m/%d %H:%M"       # mặc định
-    timezone: "Asia/Ho_Chi_Minh"  # tuỳ chọn (tên múi giờ pytz)
-```
-
-### Hành vi
-
-| Loại tin nhắn | Hành động |
-|---|---|
-| Tin nhắn người dùng | Prepend `[MM/DD HH:MM]` |
-| Lệnh slash (`/...`) | Đi qua nguyên vẹn |
-| Tin nhắn của bot | Đi qua nguyên vẹn |
-
-### Tìm kiếm theo thời gian
-
-Vì dấu thời gian được lưu cùng tin nhắn, bạn có thể tìm kiếm:
-
-1. `lcm_grep` theo mốc thời gian (ví dụ `"15:00"`)
-2. Lấy ID tin nhắn từ kết quả
-3. Dùng `session_search(around_message_id=...)` để xem quanh mốc đó
-
-### Yêu cầu
-
-- Hermes Agent (chế độ gateway)
-- `pytz` (hỗ trợ múi giờ)
-
-### Giấy phép
-
-MIT — xem [LICENSE](LICENSE). © 2026 HiTechCloud.VN.
-
----
-
-## 🇬🇧 English
-
-### Overview
-
-`hermes-timestamp` is a [Hermes Agent](https://hermes-agent.nousresearch.com) plugin that prepends live timestamps (`[MM/DD HH:MM]`) to every user message at the gateway level. Timestamps are baked into session history, so the conversation log always carries precise time anchors.
-
-### Features
-
-- **Live timestamps** — prepends `[MM/DD HH:MM]` to every user message at the gateway level
-- **Searchable history** — timestamps are stored with session history and are findable via `session_search` and `lcm_grep`
-- **Unobtrusive** — only touches user messages; bot messages and slash commands pass through unchanged
-- **Customizable** — override format and timezone via `config.yaml`
-
-### Installation
+## Installation
 
 1. Clone the plugin into your Hermes plugins directory:
    ```bash
@@ -111,26 +28,20 @@ MIT — xem [LICENSE](LICENSE). © 2026 HiTechCloud.VN.
    ```
 3. Restart your Hermes gateway process.
 
-### Configuration
+## Behaviour
 
-Override format and timezone in `config.yaml`:
-
-```yaml
-plugins:
-  hermes_timestamp:
-    format: "%m/%d %H:%M"       # default
-    timezone: "Asia/Ho_Chi_Minh"  # optional (pytz timezone name)
-```
-
-### Behavior
-
-| Message type | Action |
+| Message | What happens |
 |---|---|
-| User message | Prepends `[MM/DD HH:MM]` |
-| Slash command (`/...`) | Passes through unchanged |
-| Bot message | Passes through unchanged |
+| Text from a user | `[MM/DD HH:MM]`, a blank line, then the original text |
+| Slash command (`/...`) | Unchanged |
+| Message from a bot | Unchanged |
+| Empty text | Unchanged |
 
-### Searching by Time
+The time is the local time of the machine that runs the gateway. To change it, set the time zone of that machine or container (for example with the `TZ` variable).
+
+> Earlier versions of this README described `format` and `timezone` settings. The current code does not read them; the format is fixed.
+
+## Searching by time
 
 Because timestamps are stored in messages, you can search:
 
@@ -138,11 +49,23 @@ Because timestamps are stored in messages, you can search:
 2. Get a hit with a message ID
 3. Use `session_search(around_message_id=...)` to scroll around it
 
-### Requirements
+## Requirements
 
-- Hermes Agent (gateway mode)
-- `pytz` (for timezone support)
+Hermes Agent running in gateway mode. No other packages.
 
-### License
+## License
 
-MIT — see [LICENSE](LICENSE). © 2026 HiTechCloud.VN.
+MIT, see [LICENSE](LICENSE). © 2026 HiTechCloud.VN.
+
+## Repositories
+
+[![CI](https://github.com/hitechcloudvn/hermes-timestamp/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hermes-timestamp/actions/workflows/ci.yml)
+[![Release](https://github.com/hitechcloudvn/hermes-timestamp/actions/workflows/release.yml/badge.svg)](https://github.com/hitechcloudvn/hermes-timestamp/actions/workflows/release.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+- GitHub: <https://github.com/hitechcloudvn/hermes-timestamp>
+- GitLab: <https://gitlab.com/hitechcloudvn/hermes-timestamp>
+
+## Project documents
+
+[License](LICENSE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md)
